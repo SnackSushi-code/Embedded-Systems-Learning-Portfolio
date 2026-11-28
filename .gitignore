@@ -1,0 +1,27 @@
+# STM32 build output
+Debug/
+Release/
+DebugSoln/
+ReleaseSoln/
+.metadata/
+
+# Compiled firmware and intermediate files
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.su
+*.cyclo
+*.a
+*.so
+*.dll
+
+# Logs and editor/OS files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

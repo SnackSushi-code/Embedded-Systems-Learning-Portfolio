@@ -1,0 +1,15 @@
+using sysbus
+
+mach create
+machine LoadPlatformDescription @platforms/cpus/stm32f412.repl
+
+$bin?= @../ci5d_more_cubeide_f412dsc/STM32CubeIDE/Debug/ci5d_more_cubeide_f412dsc.elf
+
+showAnalyzer usart2
+
+macro reset
+"""
+    sysbus LoadELF $bin
+"""
+
+runMacro $reset

@@ -1,0 +1,16 @@
+using sysbus
+
+mach create
+machine LoadPlatformDescription @platforms/cpus/stm32f412.repl
+
+$path?=  @../ge1s_more_ldr_n_str_n_mov_f412dsc/STM32CubeIDE/Debug
+$bin?= $path/ge1s_more_ldr_n_str_n_mov_f412dsc.elf
+
+showAnalyzer usart2
+
+macro reset
+"""
+    sysbus LoadELF $bin
+"""
+
+runMacro $reset

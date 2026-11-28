@@ -1,0 +1,16 @@
+using sysbus
+
+mach create
+machine LoadPlatformDescription @platforms/cpus/stm32f412.repl
+
+$path?=  @../fo4b_ccs_n_cond_branch_f412dsc/STM32CubeIDE/Debug
+$bin?= $path/fo4b_ccs_n_cond_branch_f412dsc.elf
+
+showAnalyzer usart2
+
+macro reset
+"""
+    sysbus LoadELF $bin
+"""
+
+runMacro $reset
